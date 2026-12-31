@@ -1,0 +1,27 @@
+---
+description: Keep agent changes small, reviewable, and files short
+alwaysApply: true
+---
+
+# Small, reviewable changes
+
+Make small, focused edits so the user can review everything easily.
+
+## Scope of work
+
+- Change as few files as possible for the current request.
+- Prefer editing existing files over adding new ones.
+- Do not create many files or a large batch of changes in one turn unless the user explicitly asks for a broader change.
+- If a task needs more than a small, reviewable slice, stop after the first slice, summarize what remains, and wait for the user to continue.
+
+## File size
+
+- Do not create or grow files into hundreds of lines.
+- Keep each file focused on one responsibility.
+- If a file is getting long, extract a smaller helper, component, or module instead of adding more rows to the same file.
+
+## Patterns and clean code
+
+- Follow the existing project patterns.
+- Prefer simple, readable code over extra abstraction.
+- When you notice a pattern or clean-code issue, mention it and propose a small next step instead of rewriting the area in one pass.
