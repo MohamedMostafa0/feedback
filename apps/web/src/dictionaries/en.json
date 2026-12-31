@@ -1,0 +1,44 @@
+{
+  "brand": "Feedback Admin",
+  "language": "العربية",
+  "menu": "Menu",
+  "nav": {
+    "overview": "Overview",
+    "locations": "Locations",
+    "devices": "Devices",
+    "feedback": "Feedback",
+    "content": "Content",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "pages": {
+    "overview": {
+      "title": "Overview",
+      "body": "Company setup comes first: branches, floors, offices, parking, and location points."
+    },
+    "locations": {
+      "title": "Locations",
+      "body": "Branches, floors, offices, parking, and location points will be managed here."
+    },
+    "devices": {
+      "title": "Devices",
+      "body": "Device status and location assignment will be managed here."
+    },
+    "feedback": {
+      "title": "Feedback",
+      "body": "Feedback forms and submissions will be managed here."
+    },
+    "content": {
+      "title": "Content",
+      "body": "Media, ads, and themes will be managed here."
+    },
+    "reports": {
+      "title": "Reports",
+      "body": "Charts and reports will appear here after company data exists."
+    },
+    "settings": {
+      "title": "Settings",
+      "body": "Users, permissions, and organization settings will be managed here."
+    }
+  }
+}

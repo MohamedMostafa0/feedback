@@ -1,0 +1,47 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-inline-end: 1px solid var(--border);
+  padding: 24px 16px;
+  background: var(--sidebar);
+  min-height: 100svh;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.navList {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.navList a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.navList a:hover {
+  background: #eaf1f3;
+}
+
+.footer {
+  margin-top: auto;
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    display: none;
+    min-height: auto;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .open {
+    display: flex;
+  }
+}

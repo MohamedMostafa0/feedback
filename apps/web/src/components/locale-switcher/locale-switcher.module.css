@@ -1,0 +1,6 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--muted);
+}

@@ -1,20 +1,13 @@
-"use client";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-import { ReactNode } from "react";
-
-interface ButtonProps {
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
-  className?: string;
-  appName: string;
-}
+};
 
-export const Button = ({ children, className, appName }: ButtonProps) => {
+export function Button({ children, className, type = "button", ...props }: ButtonProps) {
   return (
-    <button
-      className={className}
-      onClick={() => alert(`Hello from your ${appName} app!`)}
-    >
+    <button type={type} className={className} {...props}>
       {children}
     </button>
   );
-};
+}

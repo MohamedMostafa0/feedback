@@ -4,7 +4,6 @@ Work proceeds in reviewable slices. Each major stage ends with working behavior,
 
 ## Stage 0: Documents
 
-- Customer Arabic scope document
 - Engineering architecture documents
 
 No product code in this stage.
@@ -13,10 +12,10 @@ No product code in this stage.
 
 Sliced further:
 
-1. Starter cleanup: remove `apps/docs`, reset `apps/web`, slim unused UI stubs
-2. Docker Compose: PostgreSQL, Redis, EMQX, MinIO
+1. Starter cleanup: remove `apps/docs`, reset `apps/web`, slim unused UI stubs (done)
+2. Docker Compose: PostgreSQL, Redis, EMQX, MinIO (done)
 3. CI pipeline: lint, typecheck, test, later image build
-4. NestJS, Next.js dashboard shell, Android project skeleton
+4. NestJS, React dashboard shell, Android project skeleton
 
 NestJS compiles with `tsc` while Nest CLI lacks TypeScript 7 support. Prisma stays on ORM 7.
 
@@ -61,7 +60,8 @@ Company setup comes before analytics. Location data must be correct first.
 
 ## Stage 6: Content and themes
 
-- Media upload and library
+- Media upload and library: dashboard requests a presigned URL, uploads directly, storage notifies the API, API verifies the object before marking it ready
+- Storage behind dependency injection so MinIO on the same server can later move to a separate storage server or another S3-compatible provider
 - Playlists, ads, schedules
 - Theme assignment
 - Device download and local cache

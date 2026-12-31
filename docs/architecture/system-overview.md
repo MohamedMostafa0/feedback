@@ -16,22 +16,24 @@ The workspace is a Turborepo starter, not the product yet.
 
 Present today:
 
-- `apps/web` and `apps/docs`: Next.js starters
+- `apps/web`: React dashboard shell
 - `@repo/ui`, `@repo/eslint-config`, `@repo/typescript-config`
 - pnpm workspaces, Turborepo, TypeScript strict mode
+- Architecture documents under `docs/`
+- Local Docker Compose for PostgreSQL, Redis, EMQX, and MinIO
 
 Not present yet:
 
 - `apps/api`, `apps/android`
 - Shared `types`, `validation`, and `config` packages
-- PostgreSQL, Redis, EMQX, Docker, CI
+- CI
 
-After these architecture documents are approved, the first implementation slice is starter cleanup: remove `apps/docs`, reset `apps/web`, and slim unused UI stubs.
+Local infrastructure is available through `infra/docker/docker-compose.yml`.
 
 ## Target monorepo
 
 ```text
-apps/web         Next.js admin dashboard
+apps/web         React admin dashboard
 apps/api         NestJS modular monolith
 apps/android     Kotlin device agent
 apps/ios         Later
@@ -78,19 +80,34 @@ Channel split:
 
 A device never uses the dashboard WebSocket as its control channel.
 
+## Media upload
+
+Dashboard media uploads go directly to object storage. The file bytes do not pass through the API.
+
+1. The dashboard asks the API for an upload URL
+2. The API checks the user, tenant, file type, and size, then returns a short-lived presigned MinIO URL for one object key
+3. The browser uploads the file to MinIO with that URL
+4. MinIO notifies the API when the upload finishes
+5. The API verifies the object in MinIO, then marks the media record ready
+
+A webhook can be delayed or retried, so the API does not trust the notification alone.
+
+## Storage providers
+
+The first install can run MinIO as a container on the same server. Later, storage can move to a separate MinIO server or another S3-compatible provider.
+
+The API uses dependency injection for file upload, object storage, and related storage work. Feature modules depend on a storage interface, not on MinIO directly. Changing the provider later means swapping the implementation and config, not rewriting dashboard or device flows.
+
 ## Applications
 
-`apps/web` is a private admin tool. It uses Next.js App Router with hybrid rendering:
-
-- Server: session check, route protection, first page load
-- Client: tables, filters, forms, charts, WebSocket updates
+`apps/web` is a private admin tool. It is a React single-page app so dashboard screens, charts, and later mobile wrapping can share the same client code.
 
 There are two admin surfaces:
 
 - Platform operator console: create a customer workspace and open its portal
 - Customer dashboard: configure locations, devices, content, feedback, and reports
 
-`apps/api` is a modular monolith. Modules are added when their stage starts. External systems sit behind interfaces: database, Redis, MQTT, object storage, clock.
+`apps/api` is a modular monolith. Modules are added when their stage starts. External systems sit behind interfaces and dependency injection: database, Redis, MQTT, object storage, file upload, clock.
 
 `apps/android` is the first device agent. iOS and Windows agents come later against the same identity, MQTT, and REST contracts.
 
