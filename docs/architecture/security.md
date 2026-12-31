@@ -70,6 +70,7 @@ Feedback, media, and reports follow the same tenant and branch rules.
 - Signed or short-lived media URLs
 - Presigned upload URLs scoped to one object key, tenant, content type, and expiry
 - Upload-complete webhooks are verified against the stored MinIO object before a file is marked ready
+- Device screenshots follow the same tenant and branch rules as other media
 - Rate limits on login, enrollment, and public-facing endpoints
 
 ## Audit and secrets

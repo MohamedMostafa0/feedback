@@ -1,6 +1,7 @@
 {
   "brand": "Feedback Admin",
   "language": "العربية",
+  "changeLanguage": "Change language",
   "menu": "Menu",
   "nav": {
     "overview": "Overview",

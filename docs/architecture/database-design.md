@@ -97,6 +97,8 @@ Each submission stores a location snapshot:
 
 Assignments can target a device, branch, or other supported location.
 
+Device preview stores the latest reported content state and the latest screenshot object key, with capture time.
+
 ## Audit
 
 `AuditLog` records security-sensitive and administrative actions: login, permission changes, device enrollment, command issue, content publish, and location changes.

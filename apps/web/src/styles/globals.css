@@ -5,12 +5,16 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --muted: #35515b;
-  --border: #d7e2e6;
-  --sidebar: #f7fafb;
-  --font-sans: "Geist Sans", "Noto Sans Arabic", "SF Arabic", sans-serif;
+  --background: #f7fbfb;
+  --foreground: #1c2b30;
+  --muted: #4d656c;
+  --border: #d5e2e6;
+  --sidebar: #e7f1f3;
+  --accent: #2f7f86;
+  --accent-soft: #d7ecee;
+  --surface: #ffffff;
+  --font-sans: "Poppins", "Geist Sans", sans-serif;
+  --font-arabic: "Tajawal", "Poppins", sans-serif;
 }
 
 * {
@@ -30,6 +34,10 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-sans);
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
 }
 
 a {

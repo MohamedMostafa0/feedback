@@ -20,7 +20,10 @@ export function Sidebar() {
 
   return (
     <aside className={`${styles.sidebar} ${sidebarOpen ? styles.open : ""}`}>
-      <p className={styles.brand}>{dict.brand}</p>
+      <div className={styles.header}>
+        <p className={styles.brand}>{dict.brand}</p>
+        <LocaleSwitcher className={styles.locale} />
+      </div>
       <nav>
         <ul className={styles.navList}>
           {items.map((item) => (
@@ -29,6 +32,9 @@ export function Sidebar() {
                 to={item.href}
                 end={item.href === `/${locale}`}
                 onClick={closeSidebar}
+                className={({ isActive }) =>
+                  isActive ? styles.active : undefined
+                }
               >
                 {item.label}
               </NavLink>
@@ -36,9 +42,6 @@ export function Sidebar() {
           ))}
         </ul>
       </nav>
-      <div className={styles.footer}>
-        <LocaleSwitcher />
-      </div>
     </aside>
   );
 }

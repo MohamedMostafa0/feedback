@@ -54,8 +54,20 @@ Each device reports what it can actually do, for example:
 - reboot
 - content playback
 - theme change
+- screen preview, when the device can capture its kiosk screen
 
 The API rejects commands the device cannot perform.
+
+## Device preview
+
+The dashboard can show what each device is displaying now.
+
+- Content preview: the device reports the current playlist, media item, and theme with status
+- Screen preview: an authorized user can request a screenshot of the kiosk screen
+- The device uploads the screenshot through the storage interface
+- The dashboard shows the latest preview and capture time
+
+Content preview is the default. Screen preview is requested when the admin needs the actual screen.
 
 ## Android first
 
@@ -85,6 +97,7 @@ From the dashboard, an authorized user can:
 - show ads
 - change theme
 - request sync
+- request screen preview
 
 Command success is recorded only after the device reports the result.
 

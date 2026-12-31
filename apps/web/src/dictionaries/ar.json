@@ -1,6 +1,7 @@
 {
   "brand": "لوحة التحكم",
   "language": "English",
+  "changeLanguage": "تغيير اللغة",
   "menu": "القائمة",
   "nav": {
     "overview": "نظرة عامة",

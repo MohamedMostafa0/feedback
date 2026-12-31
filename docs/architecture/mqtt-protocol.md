@@ -74,7 +74,10 @@ Supported command types include:
 - show ads
 - change theme
 - sync now
+- request screen preview
 - enable or refresh kiosk lock, when the device supports it
+
+Device status includes the current playlist, media item, and theme so the dashboard can show a content preview without a screenshot.
 
 ## Feedback is not an MQTT write
 

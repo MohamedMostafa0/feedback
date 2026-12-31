@@ -14,6 +14,10 @@
   padding: 32px;
 }
 
+.toolbar {
+  display: none;
+}
+
 .menuButton {
   display: none;
 }
@@ -23,11 +27,19 @@
     grid-template-columns: 1fr;
   }
 
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 16px 0;
+  }
+
   .menuButton {
     display: inline-flex;
-    margin: 16px 16px 0;
     border: 1px solid var(--border);
-    background: transparent;
+    background: var(--surface);
+    color: var(--foreground);
     border-radius: 8px;
     padding: 8px 12px;
     cursor: pointer;

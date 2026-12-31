@@ -8,6 +8,13 @@
   min-height: 100svh;
 }
 
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .brand {
   font-weight: 700;
 }
@@ -26,11 +33,13 @@
 }
 
 .navList a:hover {
-  background: #eaf1f3;
+  background: var(--accent-soft);
 }
 
-.footer {
-  margin-top: auto;
+.navList a.active {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 500;
 }
 
 @media (max-width: 800px) {
@@ -43,5 +52,9 @@
 
   .open {
     display: flex;
+  }
+
+  .locale {
+    display: none;
   }
 }

@@ -45,7 +45,8 @@ Company setup comes before analytics. Location data must be correct first.
 - Enrollment against cloud or local server URL
 - Secure credential storage
 - MQTT client
-- Telemetry
+- Telemetry, including current playlist, media item, and theme
+- Screen preview capture when requested
 - Local persistence
 - Kiosk / Device Owner path
 - Offline retry with WorkManager
@@ -66,6 +67,7 @@ Company setup comes before analytics. Location data must be correct first.
 - Theme assignment
 - Device download and local cache
 - Remote content and theme commands
+- Dashboard device preview: current content, and requested screen screenshots
 
 ## Stage 7: Analytics
 
