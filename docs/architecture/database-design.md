@@ -1,6 +1,6 @@
 # Database Design
 
-PostgreSQL is the system of record. TypeORM is the access layer. Primary keys are UUIDs. Tenant-owned tables carry `organizationId` and are indexed by it. Schema changes go through migrations. `synchronize` stays off. The API process never runs migrations on startup.
+PostgreSQL is the system of record. TypeORM is the access layer. Primary keys are UUIDs. Tenant roots such as `Branch` carry `organizationId`. Child location rows belong through their parent, so a floor stores `branchId` and reaches the organization through that branch. Schema changes go through migrations. `synchronize` stays off. The API process never runs migrations on startup.
 
 ## Migrations
 
@@ -120,8 +120,8 @@ Device preview stores the latest reported content state and the latest screensho
 
 ## Indexing baseline
 
-- an index that starts with `organizationId` on tenant tables
-- `(organizationId, branchId)` on location and device tables
+- an index that starts with `organizationId` on tenant root tables
+- an index that starts with the parent id on child location tables, such as `branchId` on floors
 - `(deviceId, createdAt)` on heartbeat, command, and submission tables
 - unique `(deviceId, clientSubmissionId)` on feedback submissions
 - unique active enrollment token hash

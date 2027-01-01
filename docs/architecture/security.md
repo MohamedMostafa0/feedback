@@ -42,7 +42,7 @@ Device credentials are separate from user credentials.
 
 ## Tenant isolation
 
-- Tenant-owned rows carry `organizationId`
+- Tenant roots carry `organizationId`; child location rows inherit tenant through their parent
 - Queries are scoped by the authenticated principal
 - Client-supplied organization ids are validated against membership
 - Super Admin actions that cross tenants are explicit and audited
