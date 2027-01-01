@@ -11,6 +11,8 @@ Write simple, conventional code. Prefer framework patterns over local workaround
 
 - One responsibility per file.
 - NestJS features live in modules: controller, service, module.
+- Keep controllers thin. Validation and business logic belong in the service.
+- Put shared validation or helpers in `packages/` when more than one app needs them.
 - Keep `main.ts` as bootstrap only.
 
 ## Configuration
@@ -32,7 +34,7 @@ const url = this.config.getOrThrow<string>("DATABASE_URL");
 
 - Use `async/await` for bootstrap and simple request handlers.
 - Use RxJS only for streams, interceptors, and operators.
-- Throw Nest HTTP exceptions. Let the global filter shape the response.
+- Throw module errors that extend the common `AppError` types. Let the global filter shape the response.
 - Do not add startup hacks to hide framework errors.
 
 ## Data and secrets

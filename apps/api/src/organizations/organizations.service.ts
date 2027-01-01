@@ -1,7 +1,12 @@
-import { ConflictException, Injectable } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import type { CreateOrganizationInput } from "./schemas/create-organization.schema.js";
+import { zodFieldErrors } from "../common/errors/zod-field-errors.js";
+import {
+  OrganizationInvalidError,
+  OrganizationSlugTakenError,
+} from "./errors/organization-errors.js";
+import { createOrganizationSchema } from "./schemas/create-organization.schema.js";
 import { Organization } from "./entities/organization.entity.js";
 
 @Injectable()
@@ -17,16 +22,22 @@ export class OrganizationsService {
     });
   }
 
-  async create(input: CreateOrganizationInput) {
+  async create(body: unknown) {
+    const parsed = createOrganizationSchema.safeParse(body);
+
+    if (!parsed.success) {
+      throw new OrganizationInvalidError(zodFieldErrors(parsed.error));
+    }
+
     const existing = await this.organizations.findOne({
-      where: { portalSlug: input.portalSlug },
+      where: { portalSlug: parsed.data.portalSlug },
     });
 
     if (existing) {
-      throw new ConflictException("Portal slug already exists");
+      throw new OrganizationSlugTakenError();
     }
 
-    const organization = this.organizations.create(input);
+    const organization = this.organizations.create(parsed.data);
     return this.organizations.save(organization);
   }
 }

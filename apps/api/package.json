@@ -4,11 +4,13 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "tsc && concurrently -k \"tsc --watch --preserveWatchOutput\" \"node --watch dist/main.js\"",
-    "build": "tsc",
+    "dev": "tsc -p tsconfig.build.json && concurrently -k \"tsc --watch --preserveWatchOutput -p tsconfig.build.json\" \"node --watch dist/main.js\"",
+    "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest --watch",
     "migration:create": "node scripts/create-migration.mjs",
     "migration:generate": "pnpm build && node scripts/generate-migration.mjs",
     "migration:run": "node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
@@ -21,6 +23,7 @@
     "@nestjs/config": "^12.1.2",
     "@nestjs/core": "^12.8.0",
     "@nestjs/platform-express": "^12.8.0",
+    "@nestjs/swagger": "^12.2.0",
     "@nestjs/typeorm": "^12.0.4",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
@@ -34,6 +37,7 @@
     "@types/node": "26.4.1",
     "concurrently": "^10.1.0",
     "eslint": "10.9.1",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "vitest": "^5.1.2"
   }
 }
