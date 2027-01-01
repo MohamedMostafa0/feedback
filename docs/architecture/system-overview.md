@@ -118,23 +118,21 @@ Setup order in the dashboard:
 
 1. Organization
 2. Branches
-3. Floors
-4. Offices
-5. Parking facilities, levels, zones, capacity
-6. Location point types and points
-7. Users and permissions
-8. Devices on the most specific location
-9. Feedback forms
-10. Charts
+3. Places, using system types and any custom types for that organization
+4. Parking facilities, levels, spots, and labels
+5. Users and permissions
+6. Devices on the most specific location
+7. Feedback forms
+8. Charts
 
-Location points are tenant-defined. A customer can add toilets, reception, or any other place without a code change.
+Floor and Office are system place types, seeded once by migration and translated by stable code. A customer can add Court, Toilet, Guest area, or any other custom place type without a code change. Custom types are shown as entered. A place may sit under another place or directly under the branch. Dedicated and LAN installs receive the system types from migrations.
 
 ## Tenant model
 
 Tenant isolation exists from the beginning, even if a deployment has only one customer.
 
 - Every customer is an organization/workspace
-- Tenant-owned rows carry `organizationId`
+- Tenant roots carry `organizationId`; child location rows inherit tenant through their parent
 - The API derives tenant from the authenticated principal
 - Super Admin can create a workspace and portal
 - Public signup and billing come later

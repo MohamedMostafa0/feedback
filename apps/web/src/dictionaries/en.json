@@ -15,11 +15,11 @@
   "pages": {
     "overview": {
       "title": "Overview",
-      "body": "Company setup comes first: branches, floors, offices, parking, and location points."
+      "body": "Company setup comes first: branches, places, and parking."
     },
     "locations": {
       "title": "Locations",
-      "body": "Branches, floors, offices, parking, and location points will be managed here."
+      "body": "Branches, places, and parking will be managed here."
     },
     "devices": {
       "title": "Devices",

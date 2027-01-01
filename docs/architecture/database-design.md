@@ -1,6 +1,6 @@
 # Database Design
 
-PostgreSQL is the system of record. TypeORM is the access layer. Primary keys are UUIDs. Tenant roots such as `Branch` carry `organizationId`. Child location rows belong through their parent, so a floor stores `branchId` and reaches the organization through that branch. Schema changes go through migrations. `synchronize` stays off. The API process never runs migrations on startup.
+PostgreSQL is the system of record. TypeORM is the access layer. Primary keys are UUIDs. Tenant roots such as `Branch` carry `organizationId`. Child location rows belong through their parent, so a place stores `branchId` and optional `parentPlaceId` and reaches the organization through that branch. Schema changes go through migrations. `synchronize` stays off. The API process never runs migrations on startup.
 
 ## Migrations
 
@@ -13,7 +13,7 @@ pnpm migrate:show
 pnpm migrate:revert
 ```
 
-`migrate:generate` compares the TypeORM entities with the current database and writes the migration file. Review the generated SQL, then apply it. `migrate:create` is only for an empty custom migration.
+`migrate:generate` compares the TypeORM entities with the current database and writes the migration file. Review the generated SQL, then apply it. `migrate:create` is only for an empty custom migration, such as seed data that generate cannot insert.
 
 Local apply builds the API, then runs pending migrations. Production uses the already built image and runs `migration:run` only.
 
@@ -34,34 +34,32 @@ The API never trusts a client-supplied organization id by itself.
 ```mermaid
 erDiagram
   Organization ||--o{ Branch : has
-  Branch ||--o{ Floor : has
-  Floor ||--o{ Office : has
+  Organization ||--o{ PlaceType : customTypes
+  Branch ||--o{ Place : has
+  PlaceType ||--o{ Place : classifies
+  Place ||--o{ Place : parentOf
   Branch ||--o{ ParkingFacility : has
-  ParkingFacility ||--o{ ParkingLevel : has
-  ParkingLevel ||--o{ ParkingZone : has
-  Organization ||--o{ LocationPointType : defines
-  Branch ||--o{ LocationPoint : has
-  LocationPointType ||--o{ LocationPoint : classifies
-  Floor ||--o{ LocationPoint : optional
 ```
 
 Core location tables:
 
 - `Branch`
-- `Floor`
-- `Office`
-- `ParkingFacility`, `ParkingLevel`, `ParkingZone`
-- `LocationPointType`, `LocationPoint`
+- `PlaceType`, `Place`
+- `ParkingFacility` and later parking levels, rows, and spots
 
 Rules:
 
-- A floor belongs to one branch
-- An office belongs to one floor
-- A parking facility belongs to one branch
-- A location point belongs to one branch and may optionally belong to a floor in that branch
-- Point types are created by the customer, for example toilet or reception
+- A branch belongs to one organization
+- A place belongs to one branch
+- A place may optionally have a parent place in the same branch
+- System place types belong to the product, not to one organization. They are seeded once by migration, starting with `floor` and `office`
+- System place types have a stable `code` so the UI can translate them
+- A customer can add custom place types such as Court, Toilet, or Guest area. Custom types belong to that organization and are shown as entered
+- A place may use a system type, or a custom type from its own organization
+- A customer is never required to create a floor or an office
+- Dedicated and LAN installs receive system place types from migrations, not from manual re-entry
 
-Parking stores operational details such as name, code, levels, zones, capacity, and status. Ticket and occupancy operations are out of scope.
+Parking stays a specialized model. It needs numbered spots, labels, rows or grids, optional interior levels, and nested places such as a payment office. Ticket and occupancy operations are out of scope. Parking tables come after the Place tree.
 
 ## Devices
 
@@ -76,13 +74,9 @@ Parking stores operational details such as name, code, levels, zones, capacity, 
 
 After activation, a device must have `organizationId` and `branchId`. It is then assigned to the most specific valid location:
 
-- office
-- floor
-- parking zone, level, or facility
-- location point
+- place
+- parking spot, row, level, or facility
 - or the branch itself
-
-A device assigned to an office must use that office's floor. A device assigned to a location point is not also assigned to an office or parking slot.
 
 ## Feedback
 
@@ -97,9 +91,8 @@ Answers are normalized rows, not an opaque JSON blob.
 Each submission stores a location snapshot:
 
 - `branchId`
-- optional `floorId`, `officeId`
-- optional `parkingFacilityId`, `parkingLevelId`, `parkingZoneId`
-- optional `locationPointId`
+- optional `placeId`
+- optional parking facility, level, row, or spot ids
 
 `clientSubmissionId` is unique per device so offline retries cannot create duplicates.
 
@@ -121,7 +114,7 @@ Device preview stores the latest reported content state and the latest screensho
 ## Indexing baseline
 
 - an index that starts with `organizationId` on tenant root tables
-- an index that starts with the parent id on child location tables, such as `branchId` on floors
+- an index that starts with the parent id on child location tables, such as `branchId` on places
 - `(deviceId, createdAt)` on heartbeat, command, and submission tables
 - unique `(deviceId, clientSubmissionId)` on feedback submissions
 - unique active enrollment token hash

@@ -27,7 +27,7 @@ NestJS compiles with `tsc` while Nest CLI lacks TypeScript 7 support. The API us
 - User auth and sessions
 - Tenant isolation
 - Super Admin workspace creation
-- Organization, branch, floor, office, parking, location points
+- Organization, branch, places, parking
 - Users, roles, permissions
 - Device records and registration
 
@@ -76,8 +76,8 @@ Company setup comes before analytics. Location data must be correct first.
 Charts and reports by:
 
 - date range
-- branch, floor, office, parking
-- location point and point type
+- branch, place, parking
+- place and place type
 - device
 - form and question
 

@@ -117,9 +117,8 @@ Local feedback is deleted only after the backend confirms persistence.
 
 A device always belongs to one branch, then to the most specific location:
 
-- floor
-- office
+- place, including fixed types such as floor or office and custom types such as court or toilet
 - parking location
-- configurable point such as a toilet
+- or the branch itself
 
 If the device later moves, old feedback keeps the original location snapshot.
