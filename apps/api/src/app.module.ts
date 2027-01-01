@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { DatabaseModule } from "./database/database.module.js";
 import { envSchema } from "./config/env.validation.js";
 import { HealthModule } from "./health/health.module.js";
+import { BranchesModule } from "./branches/branches.module.js";
 import { OrganizationsModule } from "./organizations/organizations.module.js";
 
 @Module({
@@ -16,6 +17,7 @@ import { OrganizationsModule } from "./organizations/organizations.module.js";
     DatabaseModule,
     HealthModule,
     OrganizationsModule,
+    BranchesModule,
   ],
 })
 export class AppModule {}

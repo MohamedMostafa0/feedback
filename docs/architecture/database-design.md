@@ -120,7 +120,7 @@ Device preview stores the latest reported content state and the latest screensho
 
 ## Indexing baseline
 
-- `(organizationId, id)` on tenant tables
+- an index that starts with `organizationId` on tenant tables
 - `(organizationId, branchId)` on location and device tables
 - `(deviceId, createdAt)` on heartbeat, command, and submission tables
 - unique `(deviceId, clientSubmissionId)` on feedback submissions
