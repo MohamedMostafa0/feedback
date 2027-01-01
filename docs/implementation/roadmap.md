@@ -23,6 +23,7 @@ NestJS compiles with `tsc` while Nest CLI lacks TypeScript 7 support. The API us
 
 - Schema and migrations
 - TypeORM connection to PostgreSQL (done)
+- TypeORM CLI for create and apply; production migrations run in the pipeline, not on API startup
 - User auth and sessions
 - Tenant isolation
 - Super Admin workspace creation

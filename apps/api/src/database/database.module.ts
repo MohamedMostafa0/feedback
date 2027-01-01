@@ -11,6 +11,7 @@ import { TypeOrmModule } from "@nestjs/typeorm";
         url: config.getOrThrow<string>("DATABASE_URL"),
         autoLoadEntities: true,
         synchronize: false,
+        migrationsRun: false,
         retryAttempts: 2,
       }),
     }),

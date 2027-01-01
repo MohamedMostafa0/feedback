@@ -9,7 +9,12 @@
     "check-types": "turbo run check-types",
     "infra:up": "test -f infra/docker/.env || cp infra/docker/.env.example infra/docker/.env; docker compose -f infra/docker/docker-compose.yml --env-file infra/docker/.env up -d",
     "infra:down": "docker compose -f infra/docker/docker-compose.yml --env-file infra/docker/.env down",
-    "infra:ps": "docker compose -f infra/docker/docker-compose.yml --env-file infra/docker/.env ps"
+    "infra:ps": "docker compose -f infra/docker/docker-compose.yml --env-file infra/docker/.env ps",
+    "migrate:create": "pnpm --filter api migration:create --",
+    "migrate:generate": "pnpm --filter api migration:generate --",
+    "migrate:apply": "pnpm --filter api migration:apply",
+    "migrate:show": "pnpm --filter api migration:show",
+    "migrate:revert": "pnpm --filter api migration:revert"
   },
   "devDependencies": {
     "prettier": "3.9.6",

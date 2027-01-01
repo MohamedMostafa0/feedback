@@ -148,9 +148,10 @@ CI/CD:
 1. GitHub Actions tests the change
 2. GitHub Actions builds API and Web images
 3. Images are pushed to GHCR
-4. The server pulls the images and restarts Compose
+4. The pipeline runs pending TypeORM migrations as a separate job against the target database
+5. If migrations succeed, the server pulls the images and restarts Compose
 
-The production server does not build the application.
+The production server does not build the application. App containers do not run migrations on startup. If the migration job fails, the new images are not started.
 
 ## Related documents
 

@@ -38,4 +38,5 @@ const url = this.config.getOrThrow<string>("DATABASE_URL");
 ## Data and secrets
 
 - TypeORM `synchronize` stays off. Schema changes go through migrations.
+- Do not run migrations from API startup. Apply them with the CLI, and in production from the pipeline.
 - Do not log secrets, tokens, or connection strings.

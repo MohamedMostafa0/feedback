@@ -4,6 +4,15 @@ import { config } from "@repo/eslint-config/base";
 export default [
   ...config,
   {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        process: "readonly",
+      },
+    },
+  },
+  {
     ignores: ["dist/**"],
   },
 ];

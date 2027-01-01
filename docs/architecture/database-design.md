@@ -1,12 +1,27 @@
 # Database Design
 
-PostgreSQL is the system of record. TypeORM is the access layer. Primary keys are UUIDs. Tenant-owned tables carry `organizationId` and are indexed by it. Schema changes go through migrations. `synchronize` stays off.
+PostgreSQL is the system of record. TypeORM is the access layer. Primary keys are UUIDs. Tenant-owned tables carry `organizationId` and are indexed by it. Schema changes go through migrations. `synchronize` stays off. The API process never runs migrations on startup.
+
+## Migrations
+
+Create and apply migrations with the TypeORM CLI:
+
+```bash
+pnpm migrate:create CreateOrganization
+pnpm migrate:apply
+pnpm migrate:show
+pnpm migrate:revert
+```
+
+`migrate:create` writes an empty TypeScript file under `apps/api/src/database/migrations`. Edit that file, then apply it. `migrate:generate` can draft a migration from entity changes, and the generated SQL still needs review.
+
+Local apply builds the API, then runs pending migrations. Production uses the already built image and runs `migration:run` only.
 
 Media files are stored outside PostgreSQL. The database keeps metadata and object keys only.
 
 ## Tenant and access
 
-- `Organization`: customer workspace, `portalSlug`, deployment metadata
+- `Organization`: customer workspace with `id`, `name`, unique `portalSlug`, `createdAt`, and `updatedAt`
 - `User`: belongs to one organization, except platform Super Admin
 - `Role`, `Permission`, `RolePermission`, `UserRole`
 - `UserBranchAccess`: optional branch scope
