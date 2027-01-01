@@ -17,6 +17,7 @@ The workspace is a Turborepo starter, not the product yet.
 Present today:
 
 - `apps/web`: React dashboard shell
+- `apps/api`: NestJS skeleton with `GET /health`
 - `@repo/ui`, `@repo/eslint-config`, `@repo/typescript-config`
 - pnpm workspaces, Turborepo, TypeScript strict mode
 - Architecture documents under `docs/`
@@ -24,7 +25,7 @@ Present today:
 
 Not present yet:
 
-- `apps/api`, `apps/android`
+- `apps/android`
 - Shared `types`, `validation`, and `config` packages
 - CI
 

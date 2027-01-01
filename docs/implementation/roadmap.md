@@ -15,7 +15,7 @@ Sliced further:
 1. Starter cleanup: remove `apps/docs`, reset `apps/web`, slim unused UI stubs (done)
 2. Docker Compose: PostgreSQL, Redis, EMQX, MinIO (done)
 3. CI pipeline: lint, typecheck, test, later image build
-4. NestJS, React dashboard shell, Android project skeleton
+4. NestJS API skeleton with `/health` (done), React dashboard shell (done), Android project skeleton
 
 NestJS compiles with `tsc` while Nest CLI lacks TypeScript 7 support. Prisma stays on ORM 7.
 
