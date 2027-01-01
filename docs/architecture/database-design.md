@@ -7,13 +7,13 @@ PostgreSQL is the system of record. TypeORM is the access layer. Primary keys ar
 Create and apply migrations with the TypeORM CLI:
 
 ```bash
-pnpm migrate:create CreateOrganization
+pnpm migrate:generate CreateOrganization
 pnpm migrate:apply
 pnpm migrate:show
 pnpm migrate:revert
 ```
 
-`migrate:create` writes an empty TypeScript file under `apps/api/src/database/migrations`. Edit that file, then apply it. `migrate:generate` can draft a migration from entity changes, and the generated SQL still needs review.
+`migrate:generate` compares the TypeORM entities with the current database and writes the migration file. Review the generated SQL, then apply it. `migrate:create` is only for an empty custom migration.
 
 Local apply builds the API, then runs pending migrations. Production uses the already built image and runs `migration:run` only.
 

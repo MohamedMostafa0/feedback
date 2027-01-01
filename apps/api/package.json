@@ -10,7 +10,7 @@
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
     "migration:create": "node scripts/create-migration.mjs",
-    "migration:generate": "pnpm build && node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:generate -d dist/database/data-source.js src/database/migrations/GeneratedMigration",
+    "migration:generate": "pnpm build && node scripts/generate-migration.mjs",
     "migration:run": "node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
     "migration:apply": "pnpm build && pnpm migration:run",
     "migration:show": "pnpm build && node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:show -d dist/database/data-source.js",
