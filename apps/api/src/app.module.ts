@@ -1,7 +1,19 @@
 import { Module } from "@nestjs/common";
-import { HealthController } from "./health.controller.js";
+import { ConfigModule } from "@nestjs/config";
+import { resolve } from "node:path";
+import { DatabaseModule } from "./database/database.module.js";
+import { envSchema } from "./config/env.validation.js";
+import { HealthModule } from "./health/health.module.js";
 
 @Module({
-  controllers: [HealthController],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: resolve(import.meta.dirname, "../.env"),
+      validationSchema: envSchema,
+    }),
+    DatabaseModule,
+    HealthModule,
+  ],
 })
 export class AppModule {}

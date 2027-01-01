@@ -1,6 +1,6 @@
 # Database Design
 
-PostgreSQL is the system of record. Prisma ORM 7 is the planned access layer. Primary keys are UUIDs. Tenant-owned tables carry `organizationId` and are indexed by it.
+PostgreSQL is the system of record. TypeORM is the access layer. Primary keys are UUIDs. Tenant-owned tables carry `organizationId` and are indexed by it. Schema changes go through migrations. `synchronize` stays off.
 
 Media files are stored outside PostgreSQL. The database keeps metadata and object keys only.
 

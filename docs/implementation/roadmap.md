@@ -17,11 +17,12 @@ Sliced further:
 3. CI pipeline: lint, typecheck, test, later image build
 4. NestJS API skeleton with `/health` (done), React dashboard shell (done), Android project skeleton
 
-NestJS compiles with `tsc` while Nest CLI lacks TypeScript 7 support. Prisma stays on ORM 7.
+NestJS compiles with `tsc` while Nest CLI lacks TypeScript 7 support. The API uses TypeORM with PostgreSQL.
 
 ## Stage 2: Core backend
 
 - Schema and migrations
+- TypeORM connection to PostgreSQL (done)
 - User auth and sessions
 - Tenant isolation
 - Super Admin workspace creation
@@ -104,7 +105,7 @@ Charts and reports by:
 ## Risks
 
 - Nest CLI vs TypeScript 7
-- Prisma 7 vs 8
+- TypeORM migrations vs `synchronize`
 - Android background limits on unmanaged devices
 - Device Owner requires factory reset
 - iOS and Windows kiosk lock require MDM or assigned access

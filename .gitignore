@@ -12,6 +12,7 @@ node_modules
 .env.test.local
 .env.production.local
 infra/docker/.env
+apps/api/.env
 
 # Testing
 coverage

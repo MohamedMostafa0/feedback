@@ -1,0 +1,41 @@
+---
+description: Clean code and NestJS best practices for the whole project
+alwaysApply: true
+---
+
+# Clean code
+
+Write simple, conventional code. Prefer framework patterns over local workarounds.
+
+## Structure
+
+- One responsibility per file.
+- NestJS features live in modules: controller, service, module.
+- Keep `main.ts` as bootstrap only.
+
+## Configuration
+
+- Load and validate env with `ConfigModule`.
+- Read runtime config only through `ConfigService`.
+- Do not read `process.env` in feature code.
+- Do not load `.env` by hand in `main.ts`.
+
+```ts
+// bad
+const url = process.env.DATABASE_URL;
+
+// good
+const url = this.config.getOrThrow<string>("DATABASE_URL");
+```
+
+## Async and errors
+
+- Use `async/await` for bootstrap and simple request handlers.
+- Use RxJS only for streams, interceptors, and operators.
+- Throw Nest HTTP exceptions. Let the global filter shape the response.
+- Do not add startup hacks to hide framework errors.
+
+## Data and secrets
+
+- TypeORM `synchronize` stays off. Schema changes go through migrations.
+- Do not log secrets, tokens, or connection strings.

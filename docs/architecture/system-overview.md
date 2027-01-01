@@ -17,7 +17,7 @@ The workspace is a Turborepo starter, not the product yet.
 Present today:
 
 - `apps/web`: React dashboard shell
-- `apps/api`: NestJS skeleton with `GET /health`
+- `apps/api`: NestJS skeleton with `GET /health` and TypeORM connected to PostgreSQL
 - `@repo/ui`, `@repo/eslint-config`, `@repo/typescript-config`
 - pnpm workspaces, Turborepo, TypeScript strict mode
 - Architecture documents under `docs/`
