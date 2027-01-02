@@ -16,7 +16,11 @@ type LocaleProviderProps = {
   children: ReactNode;
 };
 
-export function LocaleProvider({ locale, dict, children }: LocaleProviderProps) {
+export function LocaleProvider({
+  locale,
+  dict,
+  children,
+}: LocaleProviderProps) {
   return (
     <LocaleContext.Provider
       value={{ locale, dict, direction: getDirection(locale) }}

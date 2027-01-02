@@ -2,11 +2,7 @@ import { AppError } from "./app-error.js";
 import type { FieldError } from "./problem-details.js";
 
 export class ValidationError extends AppError {
-  constructor(
-    code: string,
-    detail: string,
-    errors?: FieldError[],
-  ) {
+  constructor(code: string, detail: string, errors?: FieldError[]) {
     super(422, "Validation failed", code, detail, errors);
   }
 }

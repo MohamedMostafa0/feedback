@@ -4,7 +4,12 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
 };
 
-export function Button({ children, className, type = "button", ...props }: ButtonProps) {
+export function Button({
+  children,
+  className,
+  type = "button",
+  ...props
+}: ButtonProps) {
   return (
     <button type={type} className={className} {...props}>
       {children}

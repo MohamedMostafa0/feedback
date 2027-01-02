@@ -6,14 +6,14 @@ EMQX is the MQTT broker. MQTT is the live channel between device agents and the 
 
 A device may publish or subscribe only under its own prefix: `devices/{deviceId}/...`
 
-| Topic | Direction | QoS | Notes |
-| --- | --- | --- | --- |
-| `devices/{deviceId}/heartbeat` | device to backend | 0 or 1 | periodic presence |
-| `devices/{deviceId}/status` | device to backend | 1 | retained |
-| `devices/{deviceId}/commands` | backend to device | 1 | command delivery |
-| `devices/{deviceId}/command-results` | device to backend | 1 | execution result |
-| `devices/{deviceId}/configuration` | backend to device | 1 | retained desired config |
-| `devices/{deviceId}/events` | device to backend | 1 | operational events |
+| Topic                                | Direction         | QoS    | Notes                   |
+| ------------------------------------ | ----------------- | ------ | ----------------------- |
+| `devices/{deviceId}/heartbeat`       | device to backend | 0 or 1 | periodic presence       |
+| `devices/{deviceId}/status`          | device to backend | 1      | retained                |
+| `devices/{deviceId}/commands`        | backend to device | 1      | command delivery        |
+| `devices/{deviceId}/command-results` | device to backend | 1      | execution result        |
+| `devices/{deviceId}/configuration`   | backend to device | 1      | retained desired config |
+| `devices/{deviceId}/events`          | device to backend | 1      | operational events      |
 
 The backend service account may publish and subscribe across devices. Devices may not.
 

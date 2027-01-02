@@ -3,7 +3,8 @@ import type { ConfigService } from "@nestjs/config";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 
 export function setupSwagger(app: INestApplication, config: ConfigService) {
-  if (config.getOrThrow<string>("NODE_ENV") === "production") {
+  const nodeEnv = config.getOrThrow<string>("NODE_ENV");
+  if (nodeEnv === "production" || nodeEnv === "test") {
     return;
   }
 

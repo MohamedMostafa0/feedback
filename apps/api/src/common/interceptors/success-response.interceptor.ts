@@ -12,9 +12,10 @@ export type SuccessResponse<T> = {
 };
 
 @Injectable()
-export class SuccessResponseInterceptor<T>
-  implements NestInterceptor<T, SuccessResponse<T>>
-{
+export class SuccessResponseInterceptor<T> implements NestInterceptor<
+  T,
+  SuccessResponse<T>
+> {
   intercept(
     _context: ExecutionContext,
     next: CallHandler<T>,
