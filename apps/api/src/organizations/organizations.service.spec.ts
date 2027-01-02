@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Repository } from "typeorm";
 import { Organization } from "./entities/organization.entity.js";
 import {
+  OrganizationIdInvalidError,
   OrganizationInvalidError,
+  OrganizationNotFoundError,
   OrganizationSlugTakenError,
 } from "./errors/organization-errors.js";
 import { OrganizationsService } from "./organizations.service.js";
@@ -62,5 +64,30 @@ describe("OrganizationsService", () => {
       service.create({ name: "Three Seven", portalSlug: "three-seven" }),
     ).rejects.toBeInstanceOf(OrganizationSlugTakenError);
     expect(organizations.save).not.toHaveBeenCalled();
+  });
+
+  it("rejects an invalid organization id", () => {
+    expect(() => service.parseId("123")).toThrow(OrganizationIdInvalidError);
+    expect(organizations.findOne).not.toHaveBeenCalled();
+  });
+
+  it("returns an organization by id", async () => {
+    const organization = {
+      id: "11111111-1111-4111-8111-111111111111",
+      name: "Three Seven",
+    };
+    organizations.findOne.mockResolvedValue(organization);
+
+    await expect(service.requireById(organization.id)).resolves.toBe(
+      organization,
+    );
+  });
+
+  it("rejects a missing organization", async () => {
+    organizations.findOne.mockResolvedValue(null);
+
+    await expect(
+      service.requireById("11111111-1111-4111-8111-111111111111"),
+    ).rejects.toBeInstanceOf(OrganizationNotFoundError);
   });
 });

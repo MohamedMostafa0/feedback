@@ -1,12 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Repository } from "typeorm";
-import { Organization } from "../organizations/entities/organization.entity.js";
+import {
+  OrganizationIdInvalidError,
+  OrganizationNotFoundError,
+} from "../organizations/errors/organization-errors.js";
+import { OrganizationsService } from "../organizations/organizations.service.js";
 import { Branch } from "./entities/branch.entity.js";
 import {
   BranchInvalidError,
   BranchNameTakenError,
-  OrganizationIdInvalidError,
-  OrganizationNotFoundError,
 } from "./errors/branch-errors.js";
 import { BranchesService } from "./branches.service.js";
 
@@ -19,8 +21,9 @@ describe("BranchesService", () => {
     create: vi.fn(),
     save: vi.fn(),
   };
-  const organizations = {
-    findOne: vi.fn(),
+  const organizationsService = {
+    parseId: vi.fn(),
+    requireById: vi.fn(),
   };
 
   let service: BranchesService;
@@ -29,13 +32,13 @@ describe("BranchesService", () => {
     vi.resetAllMocks();
     service = new BranchesService(
       branches as unknown as Repository<Branch>,
-      organizations as unknown as Repository<Organization>,
+      organizationsService as unknown as OrganizationsService,
     );
   });
 
   it("returns branches for an existing organization", async () => {
     const rows = [{ id: "branch-1", name: "Downtown" }];
-    organizations.findOne.mockResolvedValue({ id: organizationId });
+    organizationsService.requireById.mockResolvedValue({ id: organizationId });
     branches.find.mockResolvedValue(rows);
 
     await expect(service.findAll(organizationId)).resolves.toBe(rows);
@@ -46,14 +49,20 @@ describe("BranchesService", () => {
   });
 
   it("rejects an invalid organization id", async () => {
+    organizationsService.requireById.mockRejectedValue(
+      new OrganizationIdInvalidError(),
+    );
+
     await expect(service.findAll("not-a-uuid")).rejects.toBeInstanceOf(
       OrganizationIdInvalidError,
     );
-    expect(organizations.findOne).not.toHaveBeenCalled();
+    expect(branches.find).not.toHaveBeenCalled();
   });
 
   it("rejects a missing organization", async () => {
-    organizations.findOne.mockResolvedValue(null);
+    organizationsService.requireById.mockRejectedValue(
+      new OrganizationNotFoundError(),
+    );
 
     await expect(service.findAll(organizationId)).rejects.toBeInstanceOf(
       OrganizationNotFoundError,
@@ -62,7 +71,7 @@ describe("BranchesService", () => {
 
   it("creates a branch from valid input", async () => {
     const saved = { id: "branch-1", organizationId, name: "Downtown" };
-    organizations.findOne.mockResolvedValue({ id: organizationId });
+    organizationsService.requireById.mockResolvedValue({ id: organizationId });
     branches.findOne.mockResolvedValue(null);
     branches.create.mockReturnValue({ organizationId, name: "Downtown" });
     branches.save.mockResolvedValue(saved);
@@ -77,6 +86,8 @@ describe("BranchesService", () => {
   });
 
   it("rejects invalid branch data", async () => {
+    organizationsService.parseId.mockReturnValue(organizationId);
+
     await expect(
       service.create(organizationId, { name: "" }),
     ).rejects.toBeInstanceOf(BranchInvalidError);
@@ -84,7 +95,7 @@ describe("BranchesService", () => {
   });
 
   it("rejects a duplicate branch name", async () => {
-    organizations.findOne.mockResolvedValue({ id: organizationId });
+    organizationsService.requireById.mockResolvedValue({ id: organizationId });
     branches.findOne.mockResolvedValue({ id: "existing" });
 
     await expect(

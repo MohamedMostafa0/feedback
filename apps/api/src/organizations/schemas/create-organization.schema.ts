@@ -1,7 +1,8 @@
+import { nameSchema } from "@repo/validation";
 import { z } from "zod";
 
 export const createOrganizationSchema = z.object({
-  name: z.string().trim().min(1).max(120).meta({ example: "Three Seven" }),
+  name: nameSchema.meta({ example: "Three Seven" }),
   portalSlug: z
     .string()
     .trim()

@@ -15,17 +15,19 @@
       "dependsOn": ["^check-types"]
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
     },
     "test": {
-      "dependsOn": ["^test"]
+      "dependsOn": ["^build", "^test"]
     },
     "test:watch": {
       "cache": false,
       "persistent": true
     },
     "test:e2e": {
+      "dependsOn": ["^build"],
       "cache": false,
       "env": ["NODE_ENV", "DATABASE_URL", "PORT", "CORS_ORIGIN"]
     }

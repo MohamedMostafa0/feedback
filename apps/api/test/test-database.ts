@@ -39,6 +39,9 @@ export async function resetTestDatabase() {
 
   try {
     await client.query("DELETE FROM places");
+    await client.query(
+      'DELETE FROM place_types WHERE "organization_id" IS NOT NULL',
+    );
     await client.query("DELETE FROM branches");
     await client.query("DELETE FROM organizations");
   } finally {

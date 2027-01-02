@@ -1,29 +1,13 @@
-import { ConfigService } from "@nestjs/config";
-import { Test } from "@nestjs/testing";
 import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { AppModule } from "../src/app.module.js";
-import { configureApp } from "../src/configure-app.js";
-import { assertTestDatabaseUrl, resetTestDatabase } from "./test-database.js";
+import { createTestApp } from "./create-test-app.js";
+import { resetTestDatabase } from "./test-database.js";
 
 describe("HTTP API", () => {
-  let app: Awaited<ReturnType<typeof createApp>>;
-
-  async function createApp() {
-    const moduleRef = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-
-    const nestApp = moduleRef.createNestApplication();
-    const config = nestApp.get(ConfigService);
-    assertTestDatabaseUrl(config.getOrThrow<string>("DATABASE_URL"));
-    configureApp(nestApp, config);
-    await nestApp.init();
-    return nestApp;
-  }
+  let app: Awaited<ReturnType<typeof createTestApp>>;
 
   beforeAll(async () => {
-    app = await createApp();
+    app = await createTestApp();
   });
 
   beforeEach(async () => {

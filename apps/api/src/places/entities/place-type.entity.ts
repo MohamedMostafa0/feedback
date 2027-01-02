@@ -1,3 +1,4 @@
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import {
   Check,
   Column,
@@ -23,9 +24,11 @@ import { Organization } from "../../organizations/entities/organization.entity.j
   `("is_system" = true AND "organization_id" IS NULL AND "code" IS NOT NULL) OR ("is_system" = false AND "organization_id" IS NOT NULL AND "code" IS NULL)`,
 )
 export class PlaceType {
+  @ApiProperty({ format: "uuid" })
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
+  @ApiPropertyOptional({ format: "uuid", nullable: true })
   @Column({ name: "organization_id", type: "uuid", nullable: true })
   organizationId!: string | null;
 
@@ -33,18 +36,23 @@ export class PlaceType {
   @JoinColumn({ name: "organization_id" })
   organization!: Organization | null;
 
+  @ApiPropertyOptional({ nullable: true })
   @Column({ type: "varchar", length: 80, nullable: true })
   code!: string | null;
 
+  @ApiProperty()
   @Column({ type: "varchar", length: 120 })
   name!: string;
 
+  @ApiProperty()
   @Column({ name: "is_system", type: "boolean", default: false })
   isSystem!: boolean;
 
+  @ApiProperty()
   @CreateDateColumn({ name: "created_at", type: "timestamptz" })
   createdAt!: Date;
 
+  @ApiProperty()
   @UpdateDateColumn({ name: "updated_at", type: "timestamptz" })
   updatedAt!: Date;
 }
